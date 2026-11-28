@@ -380,25 +380,39 @@
         <span class="langs"><a href="../" hreflang="it" lang="it">Italiano</a> <a href="../en/" hreflang="en" lang="en">English</a></span>
       </nav>
 
-  <div class="home-intro">
-      <p>Ich bin Architekt und beschäftige mich mit Architektur, Umbau und Innenraumgestaltung. Mein Büro befindet sich in Modena und betreut Projekte in ganz Italien.</p>
+  <details class="home-about">
+    <summary>Studio</summary>
+    <div class="home-intro">
+        <p>Ich bin Architekt und beschäftige mich mit Architektur, Umbau und Innenraumgestaltung. Mein Büro befindet sich in Modena und betreut Projekte in ganz Italien.</p>
       <p>Jedes Projekt beginnt mit der Analyse des Ortes und den Anforderungen der Bauherren. Dabei stehen die räumliche Organisation, das Licht, die Materialien und der Umgang mit dem vorhandenen Bestand im Mittelpunkt.</p>
       <p>Nach beruflichen Stationen in Mantua, Berlin und Rom arbeite ich heute in Modena. Ich beschäftige mich mit unterschiedlichen Maßstäben des Entwerfens – von der Gestaltung einzelner Innenräume bis zur architektonischen Planung. Dabei verbinde ich klassische Entwurfsmethoden mit digitalen Werkzeugen wie 3D-Modellierung und Virtual Reality.</p>
-  </div>
+    </div>
 
-  <section class="home-services" aria-labelledby="h-servizi">
-    <h2 class="visually-hidden" id="h-servizi">Leistungen</h2>
-    <ul>
-        <li><h3><a href="../de/leistungen.html">Architekturplanung</a></h3><p>Neubauten, Umbauten und die Neugestaltung bestehender Gebäude.</p></li>
+    <section class="home-services" aria-labelledby="h-servizi">
+      <h2 class="visually-hidden" id="h-servizi">Leistungen</h2>
+      <ul>
+          <li><h3><a href="../de/leistungen.html">Architekturplanung</a></h3><p>Neubauten, Umbauten und die Neugestaltung bestehender Gebäude.</p></li>
         <li><h3><a href="../de/leistungen.html#innenarchitektur">Innenarchitektur</a></h3><p>Raumgestaltung, Materialien, Möbel und individuelle Einrichtungskonzepte.</p></li>
         <li><h3><a href="../de/leistungen.html#visualisierung">Architekturvisualisierung</a></h3><p>3D-Modellierung, Renderings und Virtual Reality.</p></li>
-    </ul>
-  </section>
+      </ul>
+    </section>
 
-  <section class="home-cta" aria-labelledby="h-contatto">
-    <h2 id="h-contatto">Kontakt</h2>
-    <p>Um über ein Projekt zu sprechen, schreiben Sie mir an <a href="mailto:info@samuelesilvestriarchitetto.com">info@samuelesilvestriarchitetto.com</a> oder rufen Sie mich unter <a href="tel:+393664938286">+39 366 493 8286</a> an. Mein Büro befindet sich in der Via Asiago 58 in Modena. Ich arbeite in ganz Italien und kommuniziere auf Englisch und Italienisch.</p>
-  </section>
+    <section class="home-cta" aria-labelledby="h-contatto">
+      <h2 id="h-contatto">Kontakt</h2>
+      <p>Um über ein Projekt zu sprechen, schreiben Sie mir an <a href="mailto:info@samuelesilvestriarchitetto.com">info@samuelesilvestriarchitetto.com</a> oder rufen Sie mich unter <a href="tel:+393664938286">+39 366 493 8286</a> an. Mein Büro befindet sich in der Via Asiago 58 in Modena. Ich arbeite in ganz Italien und kommuniziere auf Englisch und Italienisch.</p>
+    </section>
+  </details>
+  <script>
+  (function () {
+    // su computer il testo resta sempre aperto; su smartphone si apre toccando la voce
+    var d = document.querySelector('.home-about');
+    if (!d || !window.matchMedia) return;
+    var mq = window.matchMedia('(min-width: 769px)');
+    function sync() { if (mq.matches) d.open = true; }
+    sync();
+    if (mq.addEventListener) mq.addEventListener('change', sync); else if (mq.addListener) mq.addListener(sync);
+  })();
+  </script>
 
   <footer class="home-legal">
     <p>Architektenkammer Modena, Nr. 1437 – Sektion A<br>USt-IdNr. IT04180440366</p>

@@ -380,26 +380,40 @@
         <span class="langs"><a href="en/" hreflang="en" lang="en">English</a> <a href="de/" hreflang="de" lang="de">Deutsch</a></span>
       </nav>
 
-  <div class="home-intro">
-      <p>Mi occupo di progettazione architettonica, <a href="servizi/ristrutturazione-appartamenti.html">ristrutturazione di edifici e appartamenti</a>, interior design e <a href="servizi/locali-commerciali.html">spazi commerciali</a>. Seguo ogni progetto a partire dalle necessità della committenza, sviluppando soluzioni che mettono in relazione funzionalità, qualità dello spazio e identità architettonica.</p>
+  <details class="home-about">
+    <summary>Lo studio</summary>
+    <div class="home-intro">
+        <p>Mi occupo di progettazione architettonica, <a href="servizi/ristrutturazione-appartamenti.html">ristrutturazione di edifici e appartamenti</a>, interior design e <a href="servizi/locali-commerciali.html">spazi commerciali</a>. Seguo ogni progetto a partire dalle necessità della committenza, sviluppando soluzioni che mettono in relazione funzionalità, qualità dello spazio e identità architettonica.</p>
       <p>Il mio approccio parte dalla lettura del contesto e dalla comprensione delle caratteristiche di ogni luogo. La distribuzione degli ambienti, la luce, i materiali e il rapporto con le preesistenze diventano elementi attraverso cui costruire il progetto, sia negli interventi sull'esistente sia nelle nuove realizzazioni.</p>
       <p>Dopo esperienze professionali a Mantova, Berlino e Roma, oggi svolgo la mia attività a Modena. Mi interessa lavorare alle diverse scale del progetto, dalla definizione degli spazi interni al disegno architettonico, integrando strumenti tradizionali di rappresentazione e tecnologie digitali, come la modellazione tridimensionale e la <a href="servizi/render-realta-virtuale.html">realtà virtuale</a>.</p>
-  </div>
+    </div>
 
-  <section class="home-services" aria-labelledby="h-servizi">
-    <h2 class="visually-hidden" id="h-servizi">Servizi</h2>
-    <ul>
-        <li><h3><a href="servizi.html">Progettazione architettonica</a></h3><p>Edifici, ristrutturazioni e trasformazione degli spazi.</p></li>
+    <section class="home-services" aria-labelledby="h-servizi">
+      <h2 class="visually-hidden" id="h-servizi">Servizi</h2>
+      <ul>
+          <li><h3><a href="servizi.html">Progettazione architettonica</a></h3><p>Edifici, ristrutturazioni e trasformazione degli spazi.</p></li>
         <li><h3><a href="servizi/interni-arredi-su-misura.html">Interior design</a></h3><p>Interni, materiali, arredi e progettazione degli ambienti.</p></li>
         <li><h3><a href="servizi/render-realta-virtuale.html">Visualizzazione architettonica</a></h3><p>Modellazione 3D, render e realtà virtuale.</p></li>
-    </ul>
-  </section>
+      </ul>
+    </section>
 
-  <section class="home-cta" aria-labelledby="h-contatto">
-    <h2 id="h-contatto">Hai un progetto da sviluppare? Parliamone.</h2>
-    <p>Raccontami la tua idea e confrontiamoci sulle possibilità di trasformazione dello spazio.</p>
+    <section class="home-cta" aria-labelledby="h-contatto">
+      <h2 id="h-contatto">Hai un progetto da sviluppare? Parliamone.</h2>
+      <p>Raccontami la tua idea e confrontiamoci sulle possibilità di trasformazione dello spazio.</p>
     <p><a href="contatti.html">Contatti →</a></p>
-  </section>
+    </section>
+  </details>
+  <script>
+  (function () {
+    // su computer il testo resta sempre aperto; su smartphone si apre toccando la voce
+    var d = document.querySelector('.home-about');
+    if (!d || !window.matchMedia) return;
+    var mq = window.matchMedia('(min-width: 769px)');
+    function sync() { if (mq.matches) d.open = true; }
+    sync();
+    if (mq.addEventListener) mq.addEventListener('change', sync); else if (mq.addListener) mq.addListener(sync);
+  })();
+  </script>
 
   <footer class="home-legal">
     <p>Iscr. Ordine degli Architetti di Modena n°1437 – sez. A<br>P.IVA 04180440366</p>

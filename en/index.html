@@ -380,25 +380,39 @@
         <span class="langs"><a href="../" hreflang="it" lang="it">Italiano</a> <a href="../de/" hreflang="de" lang="de">Deutsch</a></span>
       </nav>
 
-  <div class="home-intro">
-      <p>I am an architect based in Modena, Italy, working on architectural design, building renovation, interior design and commercial spaces.</p>
+  <details class="home-about">
+    <summary>About</summary>
+    <div class="home-intro">
+        <p>I am an architect based in Modena, Italy, working on architectural design, building renovation, interior design and commercial spaces.</p>
       <p>Each project begins with an understanding of the place, the existing building and the client's requirements. The layout, natural light, materials and relationship with the existing architecture all contribute to the design process.</p>
       <p>After working in Mantua, Berlin and Rome, I am now based in Modena, where I work on projects of different scales, from interior spaces to architectural design. My work combines traditional design methods with digital tools such as 3D modelling and virtual reality.</p>
-  </div>
+    </div>
 
-  <section class="home-services" aria-labelledby="h-servizi">
-    <h2 class="visually-hidden" id="h-servizi">Services</h2>
-    <ul>
-        <li><h3><a href="../en/services.html">Architectural design</a></h3><p>New buildings, renovations and the transformation of existing spaces.</p></li>
+    <section class="home-services" aria-labelledby="h-servizi">
+      <h2 class="visually-hidden" id="h-servizi">Services</h2>
+      <ul>
+          <li><h3><a href="../en/services.html">Architectural design</a></h3><p>New buildings, renovations and the transformation of existing spaces.</p></li>
         <li><h3><a href="../en/services.html#interior-design">Interior design</a></h3><p>Interiors, materials, furniture and the design of each space.</p></li>
         <li><h3><a href="../en/services.html#visualisation">Architectural visualisation</a></h3><p>3D modelling, renderings and virtual reality.</p></li>
-    </ul>
-  </section>
+      </ul>
+    </section>
 
-  <section class="home-cta" aria-labelledby="h-contatto">
-    <h2 id="h-contatto">Get in touch</h2>
-    <p>To discuss a project, email me at <a href="mailto:info@samuelesilvestriarchitetto.com">info@samuelesilvestriarchitetto.com</a> or call me on <a href="tel:+393664938286">+39 366 493 8286</a>. My practice is based at Via Asiago 58 in Modena and works on projects throughout Italy.</p>
-  </section>
+    <section class="home-cta" aria-labelledby="h-contatto">
+      <h2 id="h-contatto">Get in touch</h2>
+      <p>To discuss a project, email me at <a href="mailto:info@samuelesilvestriarchitetto.com">info@samuelesilvestriarchitetto.com</a> or call me on <a href="tel:+393664938286">+39 366 493 8286</a>. My practice is based at Via Asiago 58 in Modena and works on projects throughout Italy.</p>
+    </section>
+  </details>
+  <script>
+  (function () {
+    // su computer il testo resta sempre aperto; su smartphone si apre toccando la voce
+    var d = document.querySelector('.home-about');
+    if (!d || !window.matchMedia) return;
+    var mq = window.matchMedia('(min-width: 769px)');
+    function sync() { if (mq.matches) d.open = true; }
+    sync();
+    if (mq.addEventListener) mq.addEventListener('change', sync); else if (mq.addListener) mq.addListener(sync);
+  })();
+  </script>
 
   <footer class="home-legal">
     <p>Order of Architects of Modena, no. 1437 – section A<br>VAT no. IT04180440366</p>

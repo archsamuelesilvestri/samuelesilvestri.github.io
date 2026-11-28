@@ -522,6 +522,12 @@ body.home {
 .home-cta p { margin: 0; }
 
 .home-legal p { margin: 0; }
+
+/* Testo della home: su smartphone si apre toccando "Lo studio" */
+.home-about > summary { color: var(--muted); cursor: pointer; list-style: none; }
+.home-about > summary::-webkit-details-marker { display: none; }
+.home-about > summary::after { content: " +"; }
+.home-about[open] > summary::after { content: " –"; }
 .home-legal .privacy-link { margin-top: 0.6em; }
 
 /* Pagina Contatti */
@@ -533,24 +539,25 @@ body.home {
   .home-grid {
     display: grid;
     grid-template-columns: 440px minmax(0, 1fr);
-    grid-template-rows: auto 1fr auto auto auto auto auto auto;
+    grid-template-rows: auto 1fr auto auto auto auto;
     grid-template-areas:
       "caption  gallery"
       ".        gallery"
       "head     gallery"
       "nav      gallery"
-      "intro    gallery"
-      "services gallery"
-      "cta      gallery"
+      "about    gallery"
       "legal    gallery";
     min-height: 100vh;
     min-height: 100svh;
   }
   .home-caption { grid-area: caption; padding: 40px 40px 0; }
   .home-head { grid-area: head; padding: 28px 40px 0; }
-  .home-intro { grid-area: intro; padding: 20px 40px 0; }
-  .home-services { grid-area: services; padding: 16px 40px 0; }
-  .home-cta { grid-area: cta; padding: 16px 40px 0; }
+  .home-about { grid-area: about; }
+  .home-about > summary { padding: 20px 40px 0; font-size: 10pt; }
+  .js .home-about > summary { display: none; }
+  .home-intro { padding: 20px 40px 0; }
+  .home-services { padding: 16px 40px 0; }
+  .home-cta { padding: 16px 40px 0; }
   .home-nav { grid-area: nav; padding: 16px 40px 0; font-size: 10pt; }
   .home-legal { grid-area: legal; padding: 16px 40px 40px; }
   /* la foto resta ferma se il testo è più alto dello schermo */
@@ -572,16 +579,18 @@ body.home {
   .home-sub { font-size: 11px; }
   .home-caption { display: none; }
   .home-gallery {
-    height: calc(100vh - 190px);
-    height: calc(100svh - 190px);
+    height: calc(100vh - 215px);
+    height: calc(100svh - 215px);
     min-height: 320px;
   }
   .home-gallery .slideshow-wrapper { height: 100%; padding: 18px 18px 12px; }
   .home-mobile-top { padding: 4px 18px 0; }
   .home-nav { padding: 12px 18px 0; font-size: 11px; }
-  .home-intro { padding: 36px 18px 0; line-height: 1.55; }
-  .home-services { padding: 24px 18px 0; }
-  .home-cta { padding: 24px 18px 0; }
+  .home-about { padding: 14px 18px 0; }
+  .home-about > summary { font-size: 11px; }
+  .home-intro { padding: 14px 0 0; line-height: 1.55; }
+  .home-services { padding: 24px 0 0; }
+  .home-cta { padding: 24px 0 0; }
   .home-legal { padding: 28px 18px calc(24px + env(safe-area-inset-bottom)); font-size: 11px; }
 }
 
