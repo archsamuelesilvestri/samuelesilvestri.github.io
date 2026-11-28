@@ -572,11 +572,11 @@ body.home {
   .home-sub { font-size: 11px; }
   .home-caption { display: none; }
   .home-gallery {
-    height: calc(100vh - 250px);
-    height: calc(100svh - 250px);
+    height: calc(100vh - 190px);
+    height: calc(100svh - 190px);
     min-height: 320px;
   }
-  .home-gallery .slideshow-wrapper { height: 100%; padding: 12px 18px; }
+  .home-gallery .slideshow-wrapper { height: 100%; padding: 18px 18px 12px; }
   .home-mobile-top { padding: 4px 18px 0; }
   .home-nav { padding: 12px 18px 0; font-size: 11px; }
   .home-intro { padding: 36px 18px 0; line-height: 1.55; }
