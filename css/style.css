@@ -584,3 +584,6 @@ body.home {
   .home-cta { padding: 24px 18px 0; }
   .home-legal { padding: 28px 18px calc(24px + env(safe-area-inset-bottom)); font-size: 11px; }
 }
+
+/* Sottotitolo sotto il titolo di pagina (pagina About) */
+.page-main .page-sub { margin: -12px 0 24px; color: var(--muted); }
